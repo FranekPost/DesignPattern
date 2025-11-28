@@ -10,5 +10,25 @@ namespace DesignPattern.Observer
         //3. Registering the Observer with the Subject
         //4. Removing the Observer from the Subject
         //5. Observer will get a notification from the Subject using the following Method
+        public string UserName { get; set; } = userName;
+        private string _availability = "";
+
+        public void Update(string availability)
+        {
+            Console.WriteLine(UserName + " update received");
+            Console.WriteLine();
+            this._availability = availability;
+        }
+
+        internal void AddSubscriber(Subject redMI)
+        {
+            redMI.RegisterObserver(this);
+            this._availability = redMI.GetAvailability();
+        }
+
+        internal void RemoveSubscriber(Subject redMI)
+        {
+            redMI.RemoveObserver(this);
+        }
     }
 }
