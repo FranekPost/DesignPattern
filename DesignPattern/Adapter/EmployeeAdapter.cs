@@ -5,9 +5,16 @@ namespace DesignPattern.Adapter
     {
         private readonly BillingSystem thirdPartyBillingSystem = new();
 
-        //public void ProcessCompanySalary(...)
-        //{
-        //    ...
-        //}
+        public void ProcessCompanySalary(string[,] employeesArray)
+        {
+            List<Employee> employees = new List<Employee>();
+            for (int i = 0; i < employeesArray.GetLength(0); i++) 
+            { 
+                Employee emp = new Employee(Int32.Parse(employeesArray[i,0]), employeesArray[i, 1], employeesArray[i, 2],Decimal.Parse(employeesArray[i, 3]));
+                employees.Add(emp);
+            }
+            thirdPartyBillingSystem.ProcessSalary(employees);
+        }
+        
     }
 }
